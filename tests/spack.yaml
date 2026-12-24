@@ -32,4 +32,4 @@ spack:
       require: "@0.2.1:"
     python:
       # we force 3.12 to avoid a conflict with the version of Python installed on the github runners
-      require: "@3.12.12"
+      require: "@3.12"
