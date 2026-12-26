@@ -26,7 +26,7 @@ class AlphaComponent : public bedrock::AbstractComponent {
         alpha_provider_t provider = nullptr;
         alpha_return_t ret = alpha_provider_register(
                 mid, provider_id, config.c_str(), &alpha_args,
-                (alpha_provider_t*)provider);
+                &provider);
         if(ret != ALPHA_SUCCESS)
             throw bedrock::Exception{
                 std::string{"Could not instantiate Alpha provider, alpha_provider_register returned "}
