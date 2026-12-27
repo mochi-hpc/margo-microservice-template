@@ -7,6 +7,8 @@
 #add_test (NAME TestClient COMMAND ./test-client)
 
 file (GLOB test-sources ${CMAKE_CURRENT_SOURCE_DIR}/test-*.cpp)
+# the Bedrock test has its own dependencies, it is added separately below
+list (REMOVE_ITEM test-sources ${CMAKE_CURRENT_SOURCE_DIR}/test-bedrock.cpp)
 
 foreach (test-source ${test-sources})
     get_filename_component (name ${test-source} NAME_WE)
@@ -19,6 +21,17 @@ foreach (test-source ${test-sources})
     install (TARGETS alpha-${name}
              DESTINATION bin)
 endforeach ()
+
+if (ENABLE_BEDROCK)
+    find_package (bedrock REQUIRED)
+    add_executable (alpha-test-bedrock test-bedrock.cpp)
+    target_link_libraries (alpha-test-bedrock
+        PRIVATE Catch2::Catch2WithMain bedrock::server PkgConfig::json-c coverage_config)
+    target_compile_definitions (alpha-test-bedrock
+        PRIVATE ALPHA_BEDROCK_MODULE="$<TARGET_FILE:alpha-bedrock-module>")
+    add_dependencies (alpha-test-bedrock alpha-bedrock-module)
+    add_test (NAME alpha-test-bedrock COMMAND ./alpha-test-bedrock)
+endif ()
 
 if (ENABLE_PYTHON)
 
